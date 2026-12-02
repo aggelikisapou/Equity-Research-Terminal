@@ -1,0 +1,290 @@
+:root {
+  --bg: #080e18;
+  --card: #131f33;
+  --card-grad: #172742;
+  --border: #1e3252;
+  --accent: #1e88e5;
+  --accent-strong: #007acc;
+  --green: #00e676;
+  --red: #ff3d57;
+  --amber: #ff9800;
+  --text: #e0e6ed;
+  --text-dim: #8a99a8;
+}
+
+* { box-sizing: border-box; }
+
+html, body {
+  background-color: var(--bg);
+  color: var(--text);
+  font-family: "Segoe UI", Tahoma, Geneva, Verdana, sans-serif;
+  margin: 0;
+  padding: 0;
+}
+
+h1, h2, h3, h4, h5, h6 { color: #fff; margin: 0 0 8px; }
+a { color: inherit; }
+
+.container { max-width: 1440px; margin: 0 auto; padding: 20px 24px 60px; }
+
+.ticker-input {
+  width: 100%;
+  background: var(--card);
+  border: 1px solid var(--border);
+  border-radius: 6px;
+  color: #fff;
+  font-size: 16px;
+  padding: 10px 14px;
+  margin-bottom: 18px;
+}
+.ticker-input:focus { outline: none; border-color: var(--accent); }
+
+.layout { display: grid; grid-template-columns: 6fr 4fr; gap: 20px; align-items: start; }
+@media (max-width: 1100px) { .layout { grid-template-columns: 1fr; } }
+
+.card {
+  background-color: var(--card);
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  padding: 16px;
+  margin-bottom: 20px;
+}
+
+.pill-row { display: flex; gap: 6px; flex-wrap: wrap; margin-bottom: 14px; }
+.pill {
+  background: transparent;
+  border: 1px solid var(--border);
+  color: var(--text-dim);
+  border-radius: 999px;
+  padding: 5px 14px;
+  font-size: 13px;
+  cursor: pointer;
+  transition: all .15s ease;
+}
+.pill:hover { border-color: var(--accent); color: #fff; }
+.pill.active { background: var(--accent); border-color: var(--accent); color: #fff; }
+
+.btn {
+  background: var(--accent);
+  color: #fff;
+  border: none;
+  border-radius: 4px;
+  padding: 8px 14px;
+  font-size: 13px;
+  cursor: pointer;
+  transition: background .15s ease;
+}
+.btn:hover { background: var(--accent-strong); }
+.btn.secondary { background: transparent; border: 1px solid var(--border); color: var(--text); }
+
+/* KPI grid: auto-fitting so cards never clip, 4 across on wide screens, fewer on narrow ones. */
+.kpi-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(168px, 1fr)); gap: 10px; margin: 4px 0 14px; }
+.kpi {
+  min-width: 0; min-height: 98px; padding: 11px 14px; border: 1px solid var(--border); border-radius: 8px;
+  background: linear-gradient(165deg, var(--card-grad) 0%, var(--card) 60%);
+  display: flex; flex-direction: column; justify-content: center; gap: 3px;
+  transition: border-color .15s ease;
+}
+.kpi:hover { border-color: var(--accent); }
+.kpi-label { font-size: 12px; color: var(--text-dim); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.kpi-value {
+  font-size: clamp(16px, 1.35vw, 20px); font-weight: 700; color: #fff; font-variant-numeric: tabular-nums;
+  white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
+}
+.kpi-sub { font-size: 12px; line-height: 16px; min-height: 16px; color: var(--text-dim); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.kpi-sub.pos { color: var(--green); }
+.kpi-sub.neg { color: var(--red); }
+.kpi-sub.warn { color: var(--amber); }
+
+.peer-table { width: 100%; border-collapse: collapse; }
+.peer-table th {
+  font-size: 12px; color: var(--text-dim); text-align: center; padding-bottom: 8px;
+  border-bottom: 1px solid var(--border); font-weight: 600;
+}
+.peer-table td { text-align: center; padding: 8px 4px; font-size: 14px; color: #fff; }
+.peer-ticker-btn {
+  background: transparent; border: 1px solid var(--border); color: var(--accent); border-radius: 4px;
+  padding: 5px 10px; font-weight: 600; cursor: pointer; width: 100%;
+}
+.peer-ticker-btn:hover { background: var(--accent); color: #fff; }
+
+.badge { border-radius: 12px; padding: 3px 10px; font-size: 11px; font-weight: 700; white-space: nowrap; }
+.badge.bullish { background: var(--green); color: #000; }
+.badge.bearish { background: var(--red); color: #fff; }
+.badge.neutral { background: var(--accent); color: #fff; }
+
+.news-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(260px, 1fr)); gap: 14px; }
+.news-card {
+  background: var(--card); border: 1px solid var(--border); border-radius: 8px; padding: 14px;
+  display: flex; flex-direction: column; gap: 8px; min-height: 140px;
+}
+.news-meta { display: flex; justify-content: space-between; align-items: center; font-size: 12px; color: var(--text-dim); }
+.news-title { color: #fff; font-weight: 600; font-size: 14px; line-height: 1.4; text-decoration: none; }
+.news-title:hover { text-decoration: underline; }
+
+.mc-summary { width: 100%; border: 1px solid var(--border); border-collapse: collapse; margin-top: 10px; }
+.mc-summary th, .mc-summary td { text-align: center; padding: 8px; border: 1px solid var(--border); }
+.mc-summary th { background: var(--border); font-size: 12px; }
+.mc-summary .median { color: var(--accent); font-weight: 700; }
+
+.dim { color: var(--text-dim); font-size: 13px; }
+.error-box { border: 1px solid var(--red); color: var(--red); padding: 12px; border-radius: 6px; margin-bottom: 16px; }
+.loading-box { color: var(--text-dim); padding: 20px; text-align: center; }
+
+.slider-row { display: flex; flex-direction: column; gap: 4px; font-size: 13px; color: var(--text-dim); }
+.slider-row input[type="range"] { accent-color: var(--accent); }
+.slider-value { color: #fff; font-weight: 600; }
+
+/* ===================== Added for Modules 1-4 (export menu, network graph, consensus, options) =====================
+   Additive only - every rule below reuses the existing CSS variables (--card, --border, --accent,
+   --green, --red, --amber, --text-dim) and existing class names (.card, .pill, .pill-row, .btn,
+   .kpi-grid, .dim) rather than redefining them, so the original palette and styling are untouched. */
+
+.mock-badge {
+  display: inline-block; font-size: 10px; font-weight: 700; letter-spacing: 0.03em;
+  color: var(--amber); border: 1px solid var(--amber); border-radius: 4px; padding: 1px 6px; margin-left: 8px;
+  vertical-align: middle;
+}
+
+/* Module 1: export menu */
+.export-menu { position: relative; display: inline-block; }
+.export-menu-dropdown {
+  position: absolute; top: calc(100% + 6px); left: 0; z-index: 20; min-width: 260px;
+  background: var(--card); border: 1px solid var(--border); border-radius: 8px;
+  box-shadow: 0 8px 24px rgba(0,0,0,0.4); padding: 6px; display: flex; flex-direction: column; gap: 2px;
+}
+.export-menu-item {
+  display: flex; align-items: center; justify-content: space-between; gap: 8px;
+  background: transparent; border: none; color: var(--text); text-align: left;
+  padding: 9px 10px; border-radius: 5px; font-size: 13px; cursor: pointer;
+}
+.export-menu-item:hover:not([aria-disabled="true"]) { background: var(--card-grad); }
+.export-menu-item[aria-disabled="true"] { color: var(--text-dim); cursor: not-allowed; opacity: 0.6; }
+.export-menu-item-tip { font-size: 11px; color: var(--amber); }
+
+/* Module 2: network graph */
+.network-graph-container {
+  width: 100%; height: 420px; border: 1px solid var(--border); border-radius: 6px;
+  background: var(--bg); position: relative; /* anchors the edge-hover tooltip (Task 4) */
+}
+.network-legend { display: flex; flex-wrap: wrap; gap: 14px; margin-top: 10px; font-size: 12px; color: var(--text-dim); }
+
+/* Task 4: edge-hover relationship tooltip */
+.network-edge-tooltip {
+  position: absolute; z-index: 5; max-width: 260px; pointer-events: none;
+  background: var(--card); border: 1px solid var(--accent); border-radius: 6px;
+  padding: 10px 12px; font-size: 12px; color: var(--text); line-height: 1.4;
+  box-shadow: 0 8px 20px rgba(0,0,0,0.5); transform: translate(-50%, -110%);
+}
+.network-edge-tooltip-meta { display: flex; justify-content: space-between; gap: 10px; margin-top: 6px; font-size: 11px; color: var(--text-dim); }
+.network-legend-dot { display: inline-block; width: 10px; height: 10px; border-radius: 50%; margin-right: 5px; vertical-align: middle; }
+
+/* Module 3: consensus */
+.range-bar-track {
+  position: relative; height: 8px; border-radius: 4px; background: var(--border); margin: 18px 0 6px;
+}
+.range-bar-fill { position: absolute; top: 0; bottom: 0; border-radius: 4px; background: var(--accent); opacity: 0.35; }
+.range-bar-marker {
+  position: absolute; top: -5px; width: 2px; height: 18px; background: #fff;
+}
+.range-bar-marker.median { background: var(--accent); width: 3px; }
+.range-bar-labels { display: flex; justify-content: space-between; font-size: 11px; color: var(--text-dim); }
+.momentum-badge { font-weight: 700; }
+.momentum-badge.pos { color: var(--green); }
+.momentum-badge.neg { color: var(--red); }
+.momentum-badge.neutral { color: var(--text-dim); }
+
+/* Module 4: options sentiment reuses .kpi-grid / .kpi from the base theme - no new rules needed. */
+
+/* Task 1 fix: the symbol at the bottom-left/bottom-right of the Price/RSI/Volume/MACD/ATR charts is
+   NOT a Recharts artifact (those sub-charts don't use Recharts at all - see PriceChart.tsx and
+   IndicatorPane.tsx, both built on TradingView's lightweight-charts). It's lightweight-charts'
+   own attribution link, which the open-source package injects as an <a> element directly inside
+   the container you hand to createChart(). There's no public option to disable it, so it's hidden
+   here by targeting any anchor lightweight-charts injects into a chart host div - scoped to
+   `.lwc-chart-host` only, so this can never hide a legitimate link elsewhere in the app. */
+.lwc-chart-host { position: relative; }
+.lwc-chart-host a,
+.lwc-chart-host #tv-attr-logo { display: none !important; }
+
+/* Task 3: Risk & Quality Panel - finance-grounded subsection headings (Market/Systematic Risk,
+   Liquidity & Solvency, Operational & Profitability Quality). Reuses --border/--text-dim only. */
+.risk-subsection { margin-top: 16px; }
+.risk-subsection:first-of-type { margin-top: 4px; }
+.risk-subsection-header { border-top: 1px solid var(--border); padding-top: 10px; margin-bottom: 8px; }
+.risk-subsection-title { font-size: 13px; font-weight: 700; color: var(--text); margin: 0; }
+.risk-subsection-desc { font-size: 11px; color: var(--text-dim); margin: 2px 0 0; }
+
+/* Task 6: Geopolitical Risk Map */
+.geo-map-container {
+  width: 100%; height: 460px; border: 1px solid var(--border); border-radius: 6px;
+  background: var(--bg); position: relative; overflow: hidden;
+}
+.geo-marker-dot {
+  stroke: var(--card); stroke-width: 1.5px; cursor: pointer; transition: r 0.15s ease;
+}
+.geo-marker-dot:hover { stroke: var(--accent); }
+.geo-marker-pulse { fill: var(--amber); opacity: 0.35; }
+.geo-category-badge {
+  display: inline-block; font-size: 10px; font-weight: 700; letter-spacing: 0.03em;
+  text-transform: uppercase; color: var(--amber); border: 1px solid var(--amber);
+  border-radius: 4px; padding: 1px 6px;
+}
+.geo-drawer {
+  position: absolute; top: 0; right: 0; bottom: 0; width: 320px; max-width: 86%;
+  background: var(--card); border-left: 1px solid var(--border);
+  box-shadow: -12px 0 28px rgba(0,0,0,0.45); padding: 18px; overflow-y: auto;
+  transform: translateX(0); transition: transform 0.25s ease;
+}
+.geo-drawer-close {
+  background: transparent; border: 1px solid var(--border); color: var(--text-dim);
+  border-radius: 4px; padding: 4px 9px; cursor: pointer; float: right;
+}
+.geo-drawer-close:hover { color: #fff; border-color: var(--accent); }
+.geo-transmission-list { margin: 8px 0 0; padding-left: 18px; font-size: 13px; color: var(--text); }
+.geo-transmission-list li { margin-bottom: 4px; }
+
+/* Task 7: Ticker Tape */
+.ticker-tape-bar {
+  display: flex; align-items: center; gap: 10px; background: var(--card);
+  border-bottom: 1px solid var(--border); padding: 0 10px; height: 34px; overflow: hidden;
+}
+.ticker-tape-track-wrap { flex: 1; overflow: hidden; }
+.ticker-tape-track {
+  display: flex; gap: 28px; white-space: nowrap; width: max-content;
+  animation: ticker-tape-scroll 40s linear infinite;
+}
+.ticker-tape-track-wrap:hover .ticker-tape-track { animation-play-state: paused; }
+@keyframes ticker-tape-scroll {
+  from { transform: translateX(0); }
+  to { transform: translateX(-50%); }
+}
+.ticker-tape-item { display: inline-flex; align-items: baseline; gap: 6px; font-size: 12px; }
+.ticker-tape-symbol { color: var(--text-dim); font-weight: 600; }
+.ticker-tape-price { color: #fff; font-variant-numeric: tabular-nums; }
+.ticker-tape-change.pos { color: var(--green); }
+.ticker-tape-change.neg { color: var(--red); }
+.ticker-tape-gear {
+  background: transparent; border: none; color: var(--text-dim); cursor: pointer;
+  font-size: 14px; padding: 4px 6px; flex-shrink: 0;
+}
+.ticker-tape-gear:hover { color: #fff; }
+
+.ticker-tape-modal-backdrop {
+  position: fixed; inset: 0; background: rgba(0,0,0,0.55); z-index: 50;
+  display: flex; align-items: flex-start; justify-content: center; padding-top: 60px;
+}
+.ticker-tape-modal {
+  background: var(--card); border: 1px solid var(--border); border-radius: 8px;
+  width: 360px; max-width: 92%; padding: 18px; box-shadow: 0 16px 40px rgba(0,0,0,0.5);
+}
+.ticker-tape-modal-row {
+  display: flex; align-items: center; justify-content: space-between; gap: 8px;
+  padding: 6px 0; border-bottom: 1px solid var(--border); font-size: 13px;
+}
+.ticker-tape-modal-row:last-of-type { border-bottom: none; }
+.ticker-tape-modal-row-btns button {
+  background: transparent; border: 1px solid var(--border); color: var(--text-dim);
+  border-radius: 4px; padding: 2px 7px; margin-left: 4px; cursor: pointer; font-size: 12px;
+}
+.ticker-tape-modal-row-btns button:hover { color: #fff; border-color: var(--accent); }
